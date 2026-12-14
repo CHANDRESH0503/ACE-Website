@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 
@@ -18,6 +18,36 @@ declare global {
  */
 export function MotionRuntime() {
   const pathname = usePathname();
+  const isPopRef = useRef(false);
+
+  // Track browser back/forward so forward route changes always land at the top.
+  useEffect(() => {
+    const onPopState = () => {
+      isPopRef.current = true;
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+  }, []);
+
+  // Reset Lenis & native scroll position to the top on route navigation.
+  useEffect(() => {
+    if (isPopRef.current) {
+      isPopRef.current = false;
+      requestAnimationFrame(() => window.__lenis?.resize());
+      return;
+    }
+    if (window.location.hash) return;
+
+    const resetTop = () => {
+      window.__lenis?.scrollTo(0, { immediate: true, force: true });
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      window.__lenis?.resize();
+    };
+
+    resetTop();
+    const raf = requestAnimationFrame(resetTop);
+    return () => cancelAnimationFrame(raf);
+  }, [pathname]);
 
   // Smooth scroll, once.
   useEffect(() => {
