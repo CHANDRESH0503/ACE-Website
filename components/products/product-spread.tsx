@@ -211,7 +211,10 @@ export function ProductSpread({
             <div
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
-              className="max-w-xl overflow-hidden border border-foreground bg-zinc-950"
+              className={cn(
+                "overflow-hidden border border-foreground bg-zinc-950",
+                product.previewAspect === "16/4" ? "max-w-4xl" : "max-w-xl"
+              )}
             >
               <div className="flex items-center justify-between border-b border-foreground/20 px-3.5 py-2">
                 <div className="flex items-center gap-1.5">
@@ -236,7 +239,12 @@ export function ProductSpread({
                   {String(slides.length).padStart(2, "0")}
                 </span>
               </div>
-              <div className="relative h-56 w-full overflow-hidden bg-zinc-900 sm:h-64">
+              <div
+                className={cn(
+                  "relative w-full overflow-hidden bg-zinc-900",
+                  product.previewAspect === "16/4" ? "aspect-[16/4]" : "h-56 sm:h-64"
+                )}
+              >
                 {slides.map((src, idx) =>
                   isVideoSlide(src) ? (
                     <video

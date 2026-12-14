@@ -166,7 +166,7 @@ export function ClusterReel({ items, intro }: { items: Cluster[]; intro: ReactNo
                   }`}
                 >
                   <Link
-                    href="/clusters"
+                    href={`/clusters/${it.slug}`}
                     onPointerEnter={() => setHover(i)}
                     onPointerLeave={() => setHover(null)}
                     onFocus={(e) => {

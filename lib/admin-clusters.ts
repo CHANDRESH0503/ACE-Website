@@ -1,12 +1,12 @@
 export const EVENT_CLUSTERS = [
   'Web Development',
-  'IoT',
-  'Cybersecurity',
-  'Networks',
-  'AI/ML',
-  'Content Writing',
   'App Development',
+  'AI/ML',
+  'IoT',
+  'Networks',
   'Competitive Programming',
+  'Cybersecurity',
+  'Content Writing',
 ] as const;
 
 export type EventCluster = (typeof EVENT_CLUSTERS)[number];

@@ -49,6 +49,8 @@ export type Product = {
   team?: ProductTeamMember[];
   /** Preview image slides (paths or URLs) shown in the slideshow. */
   previewImages?: string[];
+  /** Optional aspect ratio override for wide banners like 16:4. */
+  previewAspect?: "16/4" | "default";
   /** Optional video to embed alongside the product (path or URL). */
   videoSrc?: string;
 };
@@ -94,6 +96,13 @@ export const products: Product[] = [
       ["iOS version", "14 or later", true],
       ["Last updated", "4 Nov 2026", true],
     ],
+    previewAspect: "16/4",
+    previewImages: [
+      "/images/products/unify/slide-1-dashboard.png",
+      "/images/products/unify/slide-2-professors.png",
+      "/images/products/unify/slide-3-exams.png",
+      "/images/products/unify/slide-4-bot.png",
+    ],
     videoSrc: "/images/products/unify/promo.mp4",
   },
 
@@ -101,6 +110,7 @@ export const products: Product[] = [
   {
     slug: "carpediem",
     name: "Carpediem",
+    icon: "/images/products/carpediem/icon.png",
     tagline: "Make today count.",
     summary:
       "The website for Carpediem, SASTRA\u2019s flagship cultural fest. Its 26th edition, Aranya \u2013 Enter the Unexplored, gets a site of its own: the story of the fest, its events, sponsors and merch, and who to call.",
@@ -157,7 +167,7 @@ export const products: Product[] = [
     tagline: "Suzhal — Feel the vortex.",
     summary:
       "The official website for Kuruksastra 2026, SASTRA’s flagship cultural fest. Built around Suzhal (சுழல்) — the Tamil word for vortex — the site pulls you straight into the spiral: three days of music, dance, stage lights, and campus energy.",
-    icon: "https://picsum.photos/seed/ks2026/200/200",
+    icon: "/images/products/ks-2026/icon.png",
     kind: "Website · Cultural fest",
     stamps: [
       { label: "Edition", value: "2026" },
@@ -213,7 +223,7 @@ export const products: Product[] = [
     tagline: "Where ideas connect and coders converge.",
     summary:
       "The classic technical fest of the School of Computing (SoC), organized by the Association of Computing Engineers (ACE) at SASTRA. Held on September 5, 2026, Nexus ’26 brings every cluster of ACE together for hands-on workshops, technical contests, and flagship events.",
-    icon: "https://picsum.photos/seed/nexus2026/200/200",
+    icon: "/images/products/nexus-2026/icon.png",
     kind: "Website · Technical fest",
     stamps: [
       { label: "Edition", value: "2026" },
@@ -255,7 +265,7 @@ export const products: Product[] = [
     tagline: "Pravaah — The Flow of Expressions.",
     summary:
       "The website for the 25th edition of Carpediem, SASTRA’s cultural fest. Built around Pravaah — The Flow of Expressions — an ocean-wave theme celebrating the rhythm of creativity, fiery beats, and two days of festivity on 4th and 5th October.",
-    icon: "https://picsum.photos/seed/carpe2/200/200",
+    icon: "/images/products/carpediem-2025/icon.png",
     kind: "Website · Cultural fest",
     stamps: [
       { label: "Edition", value: "25th" },

@@ -26,11 +26,6 @@ const domains = [
     cluster: "AI/ML",
   },
   {
-    title: "Cybersecurity",
-    imageUrl: "/images/Clusters/cyber.png",
-    cluster: "Cybersecurity",
-  },
-  {
     title: "IOT & Embedded Systems",
     imageUrl: "/images/Clusters/Iot1.png",
     cluster: "IoT",
@@ -44,6 +39,11 @@ const domains = [
     title: "Competitive Programming",
     imageUrl: "/images/Clusters/CP1.png",
     cluster: "Competitive Programming",
+  },
+  {
+    title: "Cybersecurity",
+    imageUrl: "/images/Clusters/cyber.png",
+    cluster: "Cybersecurity",
   },
   {
     title: "OpCon & PR",

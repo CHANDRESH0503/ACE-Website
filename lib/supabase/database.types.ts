@@ -9,6 +9,42 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      cluster_heads: {
+        Row: {
+          batch: string
+          clustername: string
+          created_at: string
+          display_order: number
+          id: string
+          is_current: boolean
+          name: string
+          photo: string | null
+          role: string | null
+        }
+        Insert: {
+          batch: string
+          clustername: string
+          created_at?: string
+          display_order?: number
+          id?: string
+          is_current?: boolean
+          name: string
+          photo?: string | null
+          role?: string | null
+        }
+        Update: {
+          batch?: string
+          clustername?: string
+          created_at?: string
+          display_order?: number
+          id?: string
+          is_current?: boolean
+          name?: string
+          photo?: string | null
+          role?: string | null
+        }
+        Relationships: []
+      }
       ContactMessage: {
         Row: {
           createdAt: string
