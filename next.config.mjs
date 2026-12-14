@@ -20,20 +20,32 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
 ];
 
+const supabaseHostname = (() => {
+  try {
+    return process.env.NEXT_PUBLIC_SUPABASE_URL
+      ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname
+      : null;
+  } catch {
+    return null;
+  }
+})();
+
+const remoteHostnames = Array.from(
+  new Set([
+    "vytqypgbcbtkuykebodm.supabase.co",
+    "lh3.googleusercontent.com",
+    ...(supabaseHostname ? [supabaseHostname] : []),
+  ])
+);
+
 const nextConfig = {
   poweredByHeader: false,
   images: {
     dangerouslyAllowLocalIP: true,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "vytqypgbcbtkuykebodm.supabase.co",
-      },
-      {
-        protocol: "https",
-        hostname: "lh3.googleusercontent.com",
-      },
-    ],
+    remotePatterns: remoteHostnames.map((hostname) => ({
+      protocol: "https",
+      hostname,
+    })),
   },
   async headers() {
     return [

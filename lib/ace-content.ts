@@ -1,6 +1,7 @@
 // Shared, factual club content. Used by the landing page and the clusters page.
 
 export interface Cluster {
+  slug: string;
   title: string;
   description: string;
   imageUrl: string;
@@ -85,82 +86,87 @@ export const principles = [
 
 export const clusters: Cluster[] = [
     {
+        slug: 'web-development',
         imageUrl: '/images/Clusters/WD.png',
         title: 'Web Development',
         description:
             'Dive into the world of web development by building dynamic and responsive websites. Enhance your skills in both front-end and back-end technologies while working on impactful projects that elevate ACE’s online presence.',
-         
     },
     {
+        slug: 'app-development',
         imageUrl: '/images/Clusters/AD.png',
         title: 'App Development',
         description:
             'Join the app development sub-cluster to create innovative mobile applications. Gain hands-on experience in designing and developing apps that solve real-world problems and contribute to ACE’s digital ecosystem.',
-        
     },
     {
+        slug: 'ai-ml',
         imageUrl: '/images/Clusters/AIML.png',
         title: 'AI ML',
         description:
             'Members will delve into the world of AI and ML, working on projects that involve data analysis, machine learning models, and AI applications. They will stay updated with the latest trends and advancements in the field.',
-       
     },
     {
+        slug: 'iot-embedded-systems',
+        imageUrl: '/images/Clusters/Iot1.png',
+        title: 'IOT & Embedded Systems',
+        description:
+            'Members of this sub-cluster will explore the integration of hardware and software to build smart, connected systems. They will work on real-time data collection, sensor-based automation, and networked devices.',
+    },
+    {
+        slug: 'networks',
+        imageUrl: '/images/Clusters/Networks.png',
+        title: 'Networks',
+        description:
+            'Every digital interaction begins with a connection. This cluster empowers members to understand, build, and optimize the networks that keep the world connected. From configuring infrastructure to securing communications, members will tackle real-world networking challenges with practical experience and innovation.',
+    },
+    {
+        slug: 'competitive-programming',
+        imageUrl: '/images/Clusters/CP1.png',
+        title: 'Competitive Programming',
+        description:
+            'Members will engage in competitive programming, solving complex problems and participating in coding competitions. This sub-cluster aims to enhance problem-solving skills and algorithmic thinking.',
+    },
+    {
+        slug: 'cybersecurity',
         imageUrl: '/images/Clusters/cyber.png',
         title: 'Cybersecurity',
         description:
             'This sub-cluster is dedicated to understanding and implementing security measures to protect information systems. Members will learn about various cybersecurity practices, ethical hacking, and how to safeguard against cyber threats.',
-        
-       
     },
     {
-        imageUrl: '/images/Clusters/Iot.png',
-        title: 'IOT & Embedded Systems',
-        description:
-            'Members of this sub-cluster will explore the integration of hardware and software to build smart, connected systems. They will work on real-time data collection, sensor-based automation, and networked devices.',
-      
-    },
-    {
-        imageUrl: '/images/Clusters/CP.png',
-        title: 'Competitive Programming',
-        description:
-            'Members will engage in competitive programming, solving complex problems and participating in coding competitions. This sub-cluster aims to enhance problem-solving skills and algorithmic thinking.',
-        
-    },
-    {
-        imageUrl: '/images/Clusters/GD.png',
-        title: 'Graphic Designing',
-        description:
-            'This sub-cluster focuses on creating visually appealing graphics for posters and social media posts. Members will use their design skills to create engaging and informative visual content.',
-       
-    },
-    {
-        imageUrl: '/images/Clusters/video.png',
-        title: 'Video Editing',
-        description:
-            'Members will be responsible for editing videos for various ACE events and promotional materials. They will use their editing skills to create professional and engaging video content.',
-       
-    },
-    {
-        imageUrl: '/images/Clusters/CW.png',
-        title: 'Content Writing',
-        description:
-            "This sub-cluster focuses on writing content for various media, including blogs, social media posts, and promotional materials. Members will use their writing skills to convey ACE's message clearly and professionally.",
-       
-    },
-    {
+        slug: 'opcon-pr',
         imageUrl: '/images/Clusters/Opcon.png',
         title: 'OpCon & PR',
         description:
             'Members of this sub-cluster will ensure that all events and activities run smoothly. They will be responsible for the logistical aspects of events, ensuring that everything is well-organized and executed efficiently.',
-        
-    },{
-       imageUrl: '/images/Clusters/Networks.png',
-       title: 'Networks',
-       description:'Every digital interaction begins with a connection. This cluster empowers members to understand, build, and optimize the networks that keep the world connected. From configuring infrastructure to securing communications, members will tackle real-world networking challenges with practical experience and innovation.'
-      
+    },
+    {
+        slug: 'graphic-designing',
+        imageUrl: '/images/Clusters/GD.png',
+        title: 'Graphic Designing',
+        description:
+            'This sub-cluster focuses on creating visually appealing graphics for posters and social media posts. Members will use their design skills to create engaging and informative visual content.',
+    },
+    {
+        slug: 'video-editing',
+        imageUrl: '/images/Clusters/video.png',
+        title: 'Video Editing',
+        description:
+            'Members will be responsible for editing videos for various ACE events and promotional materials. They will use their editing skills to create professional and engaging video content.',
+    },
+    {
+        slug: 'content-writing',
+        imageUrl: '/images/Clusters/CW.png',
+        title: 'Content Writing',
+        description:
+            "This sub-cluster focuses on writing content for various media, including blogs, social media posts, and promotional materials. Members will use their writing skills to convey ACE's message clearly and professionally.",
     },
 ];
+
+export function getClusterBySlug(slug: string): Cluster | undefined {
+  return clusters.find((c) => c.slug === slug);
+}
 
 export const team: TeamMember[] = [
   {

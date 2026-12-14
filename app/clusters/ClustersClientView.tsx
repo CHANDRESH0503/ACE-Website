@@ -6,14 +6,49 @@ import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/layout/page-header";
 import { ClusterArt } from "@/components/landing/cluster-art";
 import { clusters } from "@/lib/ace-content";
+import type { ClusterHeadRecord } from "@/lib/services/cluster-heads";
 
 const pad = (n: number) => String(n).padStart(2, "0");
+
+function HeadAvatar({ name, photoUrl }: { name: string; photoUrl: string | null }) {
+  const [failed, setFailed] = useState(false);
+  const initials = name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
+  if (!photoUrl || failed) {
+    return (
+      <span className="grid size-9 shrink-0 place-items-center bg-muted font-mono text-xs font-semibold text-foreground">
+        {initials}
+      </span>
+    );
+  }
+
+  return (
+    <Image
+      src={photoUrl}
+      alt={name}
+      width={36}
+      height={36}
+      onError={() => setFailed(true)}
+      className="size-9 shrink-0 object-cover"
+    />
+  );
+}
 
 /**
  * Clusters as scroll-driven chapters. A pinned stage draws what the active
  * cluster does; each chapter's copy scrolls past it, and a rail tracks progress.
  */
-export default function ClustersClientView() {
+export default function ClustersClientView({
+  headsBySlug = {},
+}: {
+  headsBySlug?: Record<string, ClusterHeadRecord[]>;
+}) {
   const listRef = useRef<HTMLOListElement>(null);
   const [active, setActive] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -62,6 +97,19 @@ export default function ClustersClientView() {
         title="Clusters"
         description={`${clusters.length} specialised clusters, each led by dedicated members. Scroll through them, or jump straight to one.`}
       />
+
+      <div className="mb-12 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
+        <p className="label text-muted-foreground">
+          {clusters.length} clusters · live heads from Supabase
+        </p>
+        <Link
+          href="/clusters/heads"
+          className="group inline-flex h-11 items-center gap-4 border border-foreground/25 px-5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+        >
+          <span>Browse all 11 cluster heads</span>
+          <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+        </Link>
+      </div>
 
       {/* Index: jump to any cluster */}
       <nav aria-label="Clusters index" className="mb-16 sm:mb-24">
@@ -122,10 +170,13 @@ export default function ClustersClientView() {
         <ol ref={listRef} className="lg:col-span-6">
           {clusters.map((c, i) => {
             const on = i === active;
+            const clusterHeads = headsBySlug[c.slug] ?? [];
+            const currentHeads = clusterHeads.filter((h) => h.isCurrent);
+            const previewHeads = currentHeads.length > 0 ? currentHeads : clusterHeads;
             return (
               <li
                 key={c.title}
-                id={c.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
+                id={c.slug}
                 className="flex min-h-[70svh] flex-col justify-center border-b border-border py-16 first:pt-4 lg:min-h-[85svh] lg:pl-8"
               >
                 <div className={`transition-opacity duration-700 ${on ? "opacity-100" : "opacity-100 lg:opacity-35"}`}>
@@ -149,6 +200,35 @@ export default function ClustersClientView() {
                   <p data-fade className="mt-8 max-w-[52ch] text-lg leading-relaxed text-muted-foreground">
                     {c.description}
                   </p>
+                  {previewHeads.length > 0 && (
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      {previewHeads.slice(0, 3).map((head) => (
+                        <div
+                          key={head.id}
+                          className="flex items-center gap-3 border border-border bg-background px-3 py-2"
+                        >
+                          <HeadAvatar name={head.name} photoUrl={head.photoUrl} />
+                          <div className="min-w-0">
+                            <p className="truncate text-sm font-semibold leading-tight text-foreground">
+                              {head.name}
+                            </p>
+                            <p className="font-mono text-[11px] tabular text-muted-foreground">
+                              {head.batch}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  <div className="mt-8">
+                    <Link
+                      href={`/clusters/${c.slug}`}
+                      className="group inline-flex h-12 items-center gap-4 border border-foreground/25 px-5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                    >
+                      <span>Meet the cluster heads</span>
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                    </Link>
+                  </div>
                 </div>
               </li>
             );

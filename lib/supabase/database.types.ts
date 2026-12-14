@@ -9,6 +9,42 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      cluster_heads: {
+        Row: {
+          batch: string
+          clustername: string
+          created_at: string
+          display_order: number
+          id: string
+          is_current: boolean
+          name: string
+          photo: string | null
+          role: string | null
+        }
+        Insert: {
+          batch: string
+          clustername: string
+          created_at?: string
+          display_order?: number
+          id?: string
+          is_current?: boolean
+          name: string
+          photo?: string | null
+          role?: string | null
+        }
+        Update: {
+          batch?: string
+          clustername?: string
+          created_at?: string
+          display_order?: number
+          id?: string
+          is_current?: boolean
+          name?: string
+          photo?: string | null
+          role?: string | null
+        }
+        Relationships: []
+      }
       ContactMessage: {
         Row: {
           createdAt: string
@@ -35,6 +71,7 @@ export type Database = {
       }
       Event: {
         Row: {
+          Cluster: string | null
           currentRegistrations: number | null
           description: string
           endTime: string | null
@@ -53,6 +90,7 @@ export type Database = {
           type: Database["public"]["Enums"]["EventType"]
         }
         Insert: {
+          Cluster?: string | null
           currentRegistrations?: number | null
           description: string
           endTime?: string | null
@@ -71,6 +109,7 @@ export type Database = {
           type: Database["public"]["Enums"]["EventType"]
         }
         Update: {
+          Cluster?: string | null
           currentRegistrations?: number | null
           description?: string
           endTime?: string | null
@@ -89,6 +128,86 @@ export type Database = {
           type?: Database["public"]["Enums"]["EventType"]
         }
         Relationships: []
+      }
+      RecruitmentForm: {
+        Row: {
+          Cluster: string
+          title: string
+          description: string
+          nameLabel: string
+          registrationLabel: string
+          courseLabel: string
+          yearLabel: string
+          isOpen: boolean
+          updatedAt: string
+          questions: Json | null
+        }
+        Insert: {
+          Cluster: string
+          title: string
+          description: string
+          nameLabel?: string
+          registrationLabel?: string
+          courseLabel?: string
+          yearLabel?: string
+          isOpen?: boolean
+          updatedAt?: string
+          questions?: Json | null
+        }
+        Update: {
+          Cluster?: string
+          title?: string
+          description?: string
+          nameLabel?: string
+          registrationLabel?: string
+          courseLabel?: string
+          yearLabel?: string
+          isOpen?: boolean
+          updatedAt?: string
+          questions?: Json | null  
+        }
+        Relationships: []
+      }
+      RecruitmentApplication: {
+        Row: {
+          id: string
+          Cluster: string
+          fullName: string
+          registrationNumber: string
+          course: string
+          year: number
+          submittedAt: string
+          answers: Json | null
+        }
+        Insert: {
+          id?: string
+          Cluster: string
+          fullName: string
+          registrationNumber: string
+          course: string
+          year: number
+          submittedAt?: string
+          answers?: Json | null
+        }
+        Update: {
+          id?: string
+          Cluster?: string
+          fullName?: string
+          registrationNumber?: string
+          course?: string
+          year?: number
+          submittedAt?: string
+          answers?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "RecruitmentApplication_Cluster_fkey"
+            columns: ["Cluster"]
+            isOneToOne: false
+            referencedRelation: "RecruitmentForm"
+            referencedColumns: ["Cluster"]
+          },
+        ]
       }
       Registration: {
         Row: {
@@ -178,14 +297,17 @@ export type Database = {
       }
       userAdmins: {
         Row: {
+          Cluster: string | null
           isAdmin: boolean
           userId: string
         }
         Insert: {
+          Cluster?: string | null
           isAdmin?: boolean
           userId: string
         }
         Update: {
+          Cluster?: string | null
           isAdmin?: boolean
           userId?: string
         }
