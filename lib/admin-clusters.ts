@@ -7,6 +7,10 @@ export const EVENT_CLUSTERS = [
   'Competitive Programming',
   'Cybersecurity',
   'Content Writing',
+  'Video Editing',
+  'Graphic Designing',
+  'OpCon & PR',
+  
 ] as const;
 
 export type EventCluster = (typeof EVENT_CLUSTERS)[number];
